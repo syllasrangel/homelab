@@ -1,0 +1,15 @@
+[Unit]
+Description=Strata Qwen4 inference on the LAN
+Wants=network-online.target
+After=networking.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/etc/strata/lan.env
+ExecStart=/root/.local/bin/strata launch --backend nvidia --family qwen4-35b-a3b --model GSQ-RCO-Q4_K_S --mtp on --context 1048576 --parallel 1 --vision cpu --access address --listen 192.168.2.221 --api-key-env STRATA_API_KEY --port 8080 --no-tui --yes --restart
+ExecStop=/root/.local/bin/strata launch --stop
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

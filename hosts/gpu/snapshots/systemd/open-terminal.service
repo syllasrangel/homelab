@@ -1,0 +1,19 @@
+[Unit]
+Description=Open Terminal workspace
+After=network.target
+
+[Service]
+User=workspace
+Group=workspace
+WorkingDirectory=/srv/workspace
+Environment=HOME=/srv/workspace
+Environment=PATH=/srv/workspace/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/etc/workspace/terminal.env
+ExecStart=/opt/workspace/terminal/bin/open-terminal run --cwd /srv/workspace --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

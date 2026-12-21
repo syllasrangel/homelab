@@ -1,0 +1,19 @@
+[Unit]
+Description=SearXNG search for the Open WebUI workspace
+After=networking.service network-online.target
+Wants=network-online.target
+
+[Service]
+User=searxng
+Group=searxng
+WorkingDirectory=/opt/searxng/source
+Environment=HOME=/var/lib/searxng
+Environment=SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
+ExecStart=/opt/searxng/venv/bin/gunicorn --bind 127.0.0.1:8888 --workers 2 --threads 4 --timeout 45 searx.webapp:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

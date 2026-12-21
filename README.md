@@ -1,0 +1,22 @@
+# Proxmox homelab
+
+Inventory, configuration snapshots, and recovery notes for the Proxmox instances in this homelab.
+
+## Hosts
+
+| Host | Management | Role | Inventory |
+| --- | --- | --- | --- |
+| `gpu` | `192.168.2.220` | Local AI inference, workspace, and media | [Host and guests](hosts/gpu/README.md) |
+
+Use the host name and guest ID together in operational notes, for example `gpu / CT 223`. The table lists documented hosts only.
+
+## Start here
+
+- [Boot and health checks](runbooks/boot-and-health.md)
+- [Backup, restore, and upgrades](runbooks/backup-and-restore.md)
+- [Add another Proxmox instance](templates/README.md)
+- [Configuration snapshots and exclusions](hosts/gpu/snapshots/README.md)
+
+Keep host-specific facts under `hosts/<host-slug>/` and reusable procedures under `runbooks/`. Update the host page when a service, endpoint, or dependency changes. Record the date of the verification and distinguish an observed setting from an earlier benchmark.
+
+The repository includes private LAN addresses and service topology. Use a private Git remote. Keep credentials, live databases, user uploads, host identities, and backup archives in restricted storage outside Git. Store the recovery copy of this repository and the backup archives off the documented host.

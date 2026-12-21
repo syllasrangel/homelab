@@ -1,0 +1,19 @@
+[Unit]
+Description=Open WebUI for the local workspace
+After=networking.service network-online.target open-terminal.service
+Wants=network-online.target open-terminal.service
+
+[Service]
+User=openwebui
+Group=openwebui
+WorkingDirectory=/var/lib/open-webui
+EnvironmentFile=/etc/workspace/webui.env
+EnvironmentFile=-/etc/workspace/bootstrap.env
+ExecStart=/opt/workspace/webui/bin/open-webui serve --host 192.168.2.222 --port 8080
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

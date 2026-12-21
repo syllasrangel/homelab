@@ -1,0 +1,29 @@
+[Unit]
+Description=FLUX.3 image API with temporary Strata VRAM lending
+After=network.target flux.service
+Wants=flux.service
+
+[Service]
+Type=simple
+User=fluxgw
+Group=fluxgw
+SupplementaryGroups=flux
+WorkingDirectory=/var/lib/flux-gateway
+StateDirectory=flux-gateway
+StateDirectoryMode=0700
+LoadCredential=strata:/etc/flux/strata-api-key
+LoadCredential=flux:/etc/flux/api-key
+Environment=LD_LIBRARY_PATH=/opt/flux/nvidia-driver:/usr/local/cuda-13.3/lib64
+ExecStart=/usr/bin/python3 /opt/flux/flux-gateway.py
+ExecStopPost=+/usr/bin/python3 /opt/flux/flux-gateway.py restore
+TimeoutStopSec=440
+Restart=on-failure
+RestartSec=3
+MemoryMax=10500M
+MemorySwapMax=0
+NoNewPrivileges=yes
+UMask=0077
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

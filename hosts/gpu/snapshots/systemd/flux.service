@@ -1,0 +1,18 @@
+[Unit]
+Description=FLUX.3 Image Klein image generation on CPU
+After=network.target
+
+[Service]
+Type=simple
+User=flux
+Group=flux
+WorkingDirectory=/var/lib/flux
+ExecStart=/opt/flux/runtime/sd-server --listen-ip 192.168.2.223 --listen-port 1234 --api-key-file /etc/flux/api-key --model-dir /opt/flux/models --diffusion-model /opt/flux/models/flux3/flux3_image_klein_sd-Q5_K_M.gguf --llm /opt/flux/models/flux3/Qwen3VL-4B-Instruct-Q4_K_M.gguf --vae /opt/flux/models/flux2-vae.safetensors --output-dir /var/lib/flux/output --threads 16 --steps 16 --cfg-scale 1.0 --width 512 --height 768 --max-pending-jobs 2 --weight-residency-ttl 300
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+Nice=5
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

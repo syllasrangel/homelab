@@ -1,0 +1,40 @@
+# Credentials and machine identities
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.kdbx
+id_rsa
+id_ed25519
+known_hosts
+*.secret
+*api-key
+
+# Live state and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.log
+*.vma*
+vzdump-*
+backups/
+uploads/
+cache/
+
+# Models, generated media, and local tooling
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.wav
+*.mp3
+*.flac
+*.mp4
+__pycache__/
+.venv/
+.DS_Store

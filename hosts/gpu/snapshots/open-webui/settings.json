@@ -1,0 +1,79 @@
+{
+  "settings": {
+    "ui.default_models": "qwen4-35b-a3b-gsq-rco-q4_k_s",
+    "web.search.enable": true,
+    "web.search.engine": "searxng",
+    "web.search.searxng_query_url": "http://127.0.0.1:8888/search",
+    "web.search.searxng_language": "all",
+    "web.search.result_count": 3,
+    "web.search.concurrent_requests": 0,
+    "web.search.confirmation.enable": false,
+    "web.search.bypass_embedding_and_retrieval": false,
+    "system_model.query.search.enable": true,
+    "chat.tool_search.enable": false,
+    "images.edit.enable": true,
+    "images.edit.size": "",
+    "audio.tts.engine": "openai",
+    "audio.tts.model": "chatterbox-v3-pt-br",
+    "audio.tts.voice": "locutora-br",
+    "audio.tts.openai.api_base_url": "http://192.168.2.223:1235/v1"
+  },
+  "images.connections": [
+    {
+      "url": "http://192.168.2.223:1235/v1",
+      "id": "flux3-lxc223",
+      "type": "openai",
+      "name": "FLUX.3 Image Klein (local)",
+      "config": {
+        "size": "512x768",
+        "edit_size": "",
+        "enable": true
+      }
+    }
+  ],
+  "machines.connections": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "id": "workspace-222",
+      "auth_type": "bearer",
+      "name": "Workspace LXC 222",
+      "config": {
+        "enable": true,
+        "open_webui_access": true
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "qwen4-35b-a3b-gsq-rco-q4_k_s",
+      "meta": {
+        "capabilities": {
+          "vision": true,
+          "audio_input": false,
+          "video_input": false,
+          "file_upload": true,
+          "web_search": true,
+          "image_generation": true,
+          "video_generation": true,
+          "code_interpreter": true,
+          "terminal": true,
+          "citations": true,
+          "status_updates": true,
+          "memory": true,
+          "follow_up_generation": true,
+          "title_generation": true,
+          "tags_generation": true,
+          "builtin_tools": true
+        },
+        "toolIds": [
+          "ace_step_music",
+          "chatterbox_narracao"
+        ],
+        "defaultFeatureIds": [
+          "web_search"
+        ]
+      },
+      "params": {}
+    }
+  ]
+}
