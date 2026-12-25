@@ -13,6 +13,14 @@ hermes
 
 The CLI enables the file and terminal toolsets. It runs commands inside CT 224 under the `hermes` account.
 
+The `hermes` account can install Debian's Docker Engine and Compose packages with:
+
+```sh
+sudo -n /usr/local/sbin/hermes-install-docker
+```
+
+The root-owned [installer](../snapshots/proxmox/hermes-install-docker) takes no arguments. The rule in `/etc/sudoers.d/hermes-docker` authorizes that command alone. Docker Engine 26.1.5 and Compose 2.26.1 are installed. The unprivileged CT has `nesting=1,keyctl=1` and Docker uses `overlay2`. The `hermes` account belongs to the `docker` group, which grants root-equivalent access inside the CT. A `docker run --rm hello-world` test passed both as `hermes` and from its systemd user manager.
+
 ## Gateway
 
 `hermes-gateway.service` is an enabled systemd user unit under `hermes`. Linger starts the user manager at CT boot and keeps it running after logout. Check the service with `hermes gateway status`.
@@ -21,7 +29,7 @@ The Webapp listens on `http://192.168.2.224:9120` for Pangolin. The login page r
 
 ## Inference and state
 
-Hermes uses the custom OpenAI-compatible endpoint at `http://192.168.2.221:8080/v1` with model `qwen4-35b-a3b-gsq-rco-q4_k_s`. The config pins the advertised context at 1,048,576 tokens. Inference capacity is shared with the other [Strata clients](221-strata.md).
+Hermes connects to `http://192.168.2.221:8080/v1`. The `strata` provider lists Qwen4 (1,048,576 tokens) and Muse Glimmer (262,144 tokens). Qwen4 is the default. Use `/model` to select the [active model](../../../runbooks/gpu-models.md). All clients share the GPU.
 
 | Path | Purpose |
 | --- | --- |

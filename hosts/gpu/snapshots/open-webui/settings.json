@@ -11,26 +11,12 @@
     "web.search.bypass_embedding_and_retrieval": false,
     "system_model.query.search.enable": true,
     "chat.tool_search.enable": false,
-    "images.edit.enable": true,
+    "image_generation.enable": false,
+    "images.edit.enable": false,
     "images.edit.size": "",
-    "audio.tts.engine": "openai",
-    "audio.tts.model": "chatterbox-v3-pt-br",
-    "audio.tts.voice": "locutora-br",
-    "audio.tts.openai.api_base_url": "http://192.168.2.223:1235/v1"
+    "audio.tts.engine": ""
   },
-  "images.connections": [
-    {
-      "url": "http://192.168.2.223:1235/v1",
-      "id": "flux3-lxc223",
-      "type": "openai",
-      "name": "FLUX.3 Image Klein (local)",
-      "config": {
-        "size": "512x768",
-        "edit_size": "",
-        "enable": true
-      }
-    }
-  ],
+  "images.connections": [],
   "machines.connections": [
     {
       "url": "http://127.0.0.1:8000",
@@ -53,7 +39,7 @@
           "video_input": false,
           "file_upload": true,
           "web_search": true,
-          "image_generation": true,
+          "image_generation": false,
           "video_generation": true,
           "code_interpreter": true,
           "terminal": true,
@@ -65,13 +51,39 @@
           "tags_generation": true,
           "builtin_tools": true
         },
-        "toolIds": [
-          "ace_step_music",
-          "chatterbox_narracao"
-        ],
+        "toolIds": [],
         "defaultFeatureIds": [
           "web_search"
         ]
+      },
+      "params": {}
+    },
+    {
+      "id": "glimmer-gsq-rco-iq3_xxs",
+      "meta": {
+        "capabilities": {
+          "vision": true,
+          "audio_input": false,
+          "video_input": false,
+          "file_upload": true,
+          "web_search": true,
+          "image_generation": false,
+          "video_generation": true,
+          "code_interpreter": true,
+          "terminal": true,
+          "citations": true,
+          "status_updates": true,
+          "memory": true,
+          "follow_up_generation": true,
+          "title_generation": true,
+          "tags_generation": true,
+          "builtin_tools": true
+        },
+        "toolIds": [],
+        "defaultFeatureIds": [
+          "web_search"
+        ],
+        "description": "Muse Glimmer 1.5 30B · IQ3_XXS · 256K · Strata"
       },
       "params": {}
     }

@@ -1,0 +1,82 @@
+#!/bin/bash
+set -Eeuo pipefail
+umask 077
+
+if [[ $# != 1 || ! "$1" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Expected exactly one Finance Git commit" >&2
+    exit 2
+fi
+
+commit=$1
+base=/srv/finance
+repo="$base/source.git"
+remote=ssh://git@192.168.2.223:2222/syllasrangel/finance.git
+export GIT_SSH_COMMAND='ssh -i /etc/finance/repo_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/finance/known_hosts'
+
+exec 9>"$base/deploy.lock"
+flock -w 600 9
+if [[ ! -d "$repo" ]]; then
+    git init --bare "$repo"
+fi
+git --git-dir="$repo" fetch --no-tags "$remote" '+refs/heads/main:refs/remotes/origin/main'
+if [[ $(git --git-dir="$repo" rev-parse refs/remotes/origin/main) != "$commit" ]]; then
+    echo "Requested commit is no longer the approved main tip; deployment skipped"
+    exit 0
+fi
+
+compose() {
+    FINANCE_RELEASE=$1 docker compose --env-file /etc/finance/production.env \
+        -f "$base/releases/$1/compose.production.yml" "${@:2}"
+}
+
+check_site() {
+    curl -fsS --max-time 10 http://192.168.2.225:8080/healthz >/dev/null &&
+    curl -fsS --max-time 10 http://192.168.2.225:8080/ >/dev/null &&
+    curl -fsS --max-time 10 http://192.168.2.225:8080/api/v1/health
+}
+
+previous=
+if [[ -f "$base/current" ]]; then
+    read -r previous < "$base/current"
+fi
+if [[ "$previous" == "$commit" ]] && check_site; then
+    echo "Finance is already serving $commit"
+    exit 0
+fi
+
+release="$base/releases/$commit"
+if [[ ! -d "$release" ]]; then
+    stage=$(mktemp -d "$base/releases/.stage.XXXXXXXX")
+    trap 'rm -rf -- "$stage"' EXIT
+    git --git-dir="$repo" archive "$commit" | tar -xf - -C "$stage"
+    test -f "$stage/compose.production.yml"
+    mv "$stage" "$release"
+    trap - EXIT
+fi
+
+compose "$commit" build server web
+if [[ -n "$previous" ]]; then
+    backup=$(mktemp "$base/backups/before-$commit.XXXXXXXX")
+    if compose "$previous" exec -T db pg_dump -U finance -Fc finance > "$backup"; then
+        mv "$backup" "$backup.dump"
+    else
+        rm -f -- "$backup"
+        echo "PostgreSQL backup failed; live services were not changed" >&2
+        exit 1
+    fi
+fi
+
+if compose "$commit" up -d --no-build --wait --wait-timeout 180 && check_site; then
+    printf '%s\n' "$commit" > "$base/current.next"
+    mv "$base/current.next" "$base/current"
+    echo "Finance is serving $commit"
+else
+    compose "$commit" ps || true
+    if [[ -n "$previous" ]]; then
+        compose "$previous" up -d --no-build --wait --wait-timeout 180 && check_site ||
+            echo "Previous release did not recover; database restore may be needed" >&2
+    else
+        compose "$commit" stop web server || true
+    fi
+    exit 1
+fi

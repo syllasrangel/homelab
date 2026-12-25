@@ -1,0 +1,6 @@
+runner:
+  capacity: 1
+  labels:
+    - homelab-node22:host
+cache:
+  enabled: false

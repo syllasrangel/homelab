@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+
+if [[ ! "${SSH_ORIGINAL_COMMAND:-}" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Send exactly one approved Git commit" >&2
+    exit 2
+fi
+
+exec sudo -n /usr/local/sbin/finance-release "$SSH_ORIGINAL_COMMAND"

@@ -6,13 +6,14 @@ Inventory, configuration snapshots, and recovery notes for the Proxmox instances
 
 | Host | Management | Role | Inventory |
 | --- | --- | --- | --- |
-| `gpu` | `192.168.2.220` | Local AI inference, workspace, and media | [Host and guests](hosts/gpu/README.md) |
+| `gpu` | `192.168.2.220` | Local AI inference, workspace, Git hosting, and Finance | [Host and guests](hosts/gpu/README.md) |
 
 Use the host name and guest ID together in operational notes, for example `gpu / CT 223`. The table lists documented hosts only.
 
 ## Start here
 
 - [Boot and health checks](runbooks/boot-and-health.md)
+- [Switch between Qwen4 and Muse Glimmer](runbooks/gpu-models.md)
 - [Backup, restore, and upgrades](runbooks/backup-and-restore.md)
 - [Add another Proxmox instance](templates/README.md)
 - [Configuration snapshots and exclusions](hosts/gpu/snapshots/README.md)
