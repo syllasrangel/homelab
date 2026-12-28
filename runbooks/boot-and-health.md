@@ -29,14 +29,14 @@ pct status 221
 pct status 222
 pct status 223
 pct status 224
-pct exec 221 -- systemctl is-active strata-lan
+pct exec 221 -- systemctl is-active glimmer-strata
 pct exec 222 -- systemctl is-active open-webui open-terminal searxng
 pct exec 223 -- systemctl is-active gitea
 pct exec 222 -- curl -fsS http://192.168.2.222:8080/health
 pct exec 224 -- systemctl is-active ssh
 ```
 
-CT 221's oneshot service can show `active (exited)` while the inference process is running. Use the API check below to confirm actual readiness.
+Qwen4's oneshot service can show `active (exited)` while the inference process is running. Use the API check below to confirm actual readiness.
 
 ## NVIDIA driver or Secure Boot
 
@@ -83,7 +83,7 @@ print(json.dumps({
 PY
 ```
 
-After boot, expect Qwen4 with 1,048,576 positions. After `usar-glimmer`, expect `glimmer-gsq-rco-iq3_xxs` with 262,144 positions. See [model switching](gpu-models.md).
+After boot or `use-glimmer`, expect `glimmer-gsq-rco-iq3_xxs` with 262,144 positions. After `use-glimmer-uncensored`, expect `glimmer-uncensored-iq3_xxs` with 262,144 positions. After `use-qwen`, expect Qwen4 with 1,048,576 positions. See [model switching](gpu-models.md).
 
 ## Workspace
 

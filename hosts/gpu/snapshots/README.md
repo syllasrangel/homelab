@@ -11,7 +11,7 @@ Captured from the running deployment on **2026-12-21**. These files are a refere
 
 ## File placement
 
-- **CT 221** uses `strata-lan.service` for Qwen4 and [glimmer-strata.service](../scripts/glimmer-strata.service) for Glimmer. See the [model switching runbook](../../../runbooks/gpu-models.md).
+- **CT 221** uses `strata-lan.service` for Qwen4 and [glimmer-strata.service](../scripts/glimmer-strata.service) for the default Glimmer profile. The [Uncensored unit](../scripts/glimmer-uncensored-strata.service) runs on demand. See the [model switching runbook](../../../runbooks/gpu-models.md).
 - **CT 222:** `open-webui.service`, `open-terminal.service`, drop-in `20-workspace-terminal-instructions.conf`, and `searxng.service`.
 - **CT 223:** `gitea.service` and protected configuration in `/etc/gitea/app.ini`.
 - **CT 225:** `finance-release` and `finance-trigger` in `/usr/local/sbin/`.

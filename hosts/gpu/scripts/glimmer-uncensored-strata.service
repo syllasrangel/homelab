@@ -1,0 +1,13 @@
+[Unit]
+Description=Muse Glimmer 1.5 30B Uncensored IQ3_XXS on Strata with 256K context
+Wants=network-online.target
+After=network-online.target strata-lan.service
+Conflicts=strata-lan.service glimmer-strata.service
+After=glimmer-strata.service
+
+[Service]
+Type=exec
+WorkingDirectory=/opt/strata-glimmer
+EnvironmentFile=/etc/strata/lan.env
+ExecStart=/bin/bash -ec 'source /opt/strata-glimmer/env.sh; exec /opt/strata-glimmer/bin/strata serve --profile /opt/strata-glimmer/uncensored-256k.json --host 192.168.2.221 --port 8080'
+TimeoutStopSec=45

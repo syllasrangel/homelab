@@ -1,6 +1,6 @@
 {
   "settings": {
-    "ui.default_models": "qwen4-35b-a3b-gsq-rco-q4_k_s",
+    "ui.default_models": "glimmer-gsq-rco-iq3_xxs",
     "web.search.enable": true,
     "web.search.engine": "searxng",
     "web.search.searxng_query_url": "http://127.0.0.1:8888/search",
@@ -83,7 +83,36 @@
         "defaultFeatureIds": [
           "web_search"
         ],
-        "description": "Muse Glimmer 1.5 30B · IQ3_XXS · 256K · Strata"
+        "description": "Muse Glimmer 1.5 30B \u00b7 IQ3_XXS \u00b7 256K \u00b7 Strata"
+      },
+      "params": {}
+    },
+    {
+      "id": "glimmer-uncensored-iq3_xxs",
+      "meta": {
+        "capabilities": {
+          "vision": true,
+          "audio_input": false,
+          "video_input": false,
+          "file_upload": true,
+          "web_search": true,
+          "image_generation": false,
+          "video_generation": true,
+          "code_interpreter": true,
+          "terminal": true,
+          "citations": true,
+          "status_updates": true,
+          "memory": true,
+          "follow_up_generation": true,
+          "title_generation": true,
+          "tags_generation": true,
+          "builtin_tools": true
+        },
+        "toolIds": [],
+        "defaultFeatureIds": [
+          "web_search"
+        ],
+        "description": "Muse Glimmer 1.5 30B Uncensored \u00b7 IQ3_XXS \u00b7 256K \u00b7 Strata"
       },
       "params": {}
     }

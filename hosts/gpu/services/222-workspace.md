@@ -10,7 +10,7 @@ All three services are enabled. Open WebUI and Open Terminal use separate Python
 
 ## Integrations
 
-- **Chat.** [CT 221](221-strata.md) serves Qwen4 or Muse Glimmer. Select the [active model](../../../runbooks/gpu-models.md) in Open WebUI. Both models have the same read permissions. The [settings snapshot](../snapshots/open-webui/settings.json) records the default model and workspace connection.
+- **Chat.** [CT 221](221-strata.md) serves Qwen4 or either Muse Glimmer variant. Select the [active model](../../../runbooks/gpu-models.md) in Open WebUI. All three models have the same read permissions. The [settings snapshot](../snapshots/open-webui/settings.json) records the default model and workspace connection.
 - **Web search.** The Open WebUI backend calls SearXNG over loopback. SearXNG aggregates upstream engines, so queries sent to enabled public upstreams leave the LXC. The local search endpoint does not expose the Strata API. See `/etc/searxng/settings.yml` for enabled engines and the settings export for WebUI defaults.
 - **Pangolin.** The user's proxy fronts Open WebUI. Keep its hostname, access policy, and any proxy or header credentials in the inventory of the host or service that runs it. The public route and an authentication bypass were not verified in this capture.
 

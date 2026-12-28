@@ -7,7 +7,7 @@ Apply this independently per host. Use the guest IDs, storage names, storage cap
 | Layer | Preserve |
 | --- | --- |
 | Proxmox host | Guest definitions, bridge/firewall and storage config, device mappings, package/driver versions, and the procedures for rebuilding the NVIDIA driver and re-enrolling MOK if necessary |
-| LXC 221 | Both Strata units, protected API environment, Qwen4 launcher and packs, `/opt/strata-glimmer` and model weights or verified download sources and checksums |
+| LXC 221 | All three Strata units, protected API environment, Qwen4 launcher and packs, `/opt/strata-glimmer` and model weights or verified download sources and checksums |
 | LXC 222 | Consistent backup of `/var/lib/open-webui` including SQLite and uploaded/generated files, `/srv/workspace`, protected `/etc/workspace/` settings, units, and the local Open WebUI patch |
 | LXC 223 | Gitea unit, protected `/etc/gitea/app.ini`, and a consistent backup of `/var/lib/gitea` with repositories, SQLite data, attachments and SSH host keys |
 | LXC 224 | Hermes state in `/home/hermes/.hermes`, the SSH configuration and identities, and the [Hermes installation details](../hosts/gpu/services/224-hermes.md) |

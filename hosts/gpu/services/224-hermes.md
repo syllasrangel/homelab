@@ -29,7 +29,7 @@ The Webapp listens on `http://192.168.2.224:9120` for Pangolin. The login page r
 
 ## Inference and state
 
-Hermes connects to `http://192.168.2.221:8080/v1`. The `strata` provider lists Qwen4 (1,048,576 tokens) and Muse Glimmer (262,144 tokens). Qwen4 is the default. Use `/model` to select the [active model](../../../runbooks/gpu-models.md). All clients share the GPU.
+Hermes connects to `http://192.168.2.221:8080/v1`. The `strata` provider lists Qwen4 (1,048,576 tokens) and both Muse Glimmer variants (262,144 tokens each). The original Muse Glimmer GSQ-RCO is the default. Use `/model` to select the [active model](../../../runbooks/gpu-models.md). All clients share the GPU.
 
 | Path | Purpose |
 | --- | --- |

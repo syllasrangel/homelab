@@ -1,8 +1,8 @@
 [Unit]
 Description=Muse Glimmer 1.5 30B GSQ-RCO on Strata with 256K context
-Conflicts=strata-lan.service
-After=strata-lan.service
-OnFailure=strata-lan.service
+Wants=network-online.target
+After=network-online.target strata-lan.service
+Conflicts=strata-lan.service glimmer-uncensored-strata.service
 
 [Service]
 Type=exec
@@ -10,3 +10,6 @@ WorkingDirectory=/opt/strata-glimmer
 EnvironmentFile=/etc/strata/lan.env
 ExecStart=/bin/bash -ec 'source /opt/strata-glimmer/env.sh; exec /opt/strata-glimmer/bin/strata serve --profile /opt/strata-glimmer/256k.json --host 192.168.2.221 --port 8080'
 TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target
