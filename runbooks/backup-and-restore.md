@@ -13,6 +13,7 @@ Apply this independently per host. Use the guest IDs, storage names, storage cap
 | LXC 224 | Hermes state in `/home/hermes/.hermes`, the SSH configuration and identities, and the [Hermes installation details](../hosts/gpu/services/224-hermes.md) |
 | LXC 225 | A consistent PostgreSQL dump, the protected `/etc/finance/` files, the release SHA from `/srv/finance/current`, and the SSH server and trigger configuration |
 | LXC 226 | The runner unit and label configuration, plus the protected runner registration and deployment identity under `/var/lib/gitea-runner` |
+| LXC 227 | [Voice Compose file](../hosts/gpu/snapshots/voice/compose.yaml) and Docker volumes `voice_whisper` and `voice_piper` on the container root disk. |
 | External services | Pangolin configuration and credentials wherever it is hosted, plus OpenCode settings and the [model switch commands](gpu-models.md) on the Mac and Proxmox host |
 
 Use encrypted, access-controlled storage for application data and secrets. Keep a second copy off the Proxmox host. A snapshot of a running SQLite database requires a consistent backup method. Use the Proxmox guest backup mechanism with an appropriate consistency plan, or use SQLite's backup API for a database-only copy. Copying a live `webui.db` alone can omit changes still in the WAL.

@@ -1,0 +1,47 @@
+services:
+  whisper:
+    image: rhasspy/wyoming-whisper
+    command:
+      - --stt-library
+      - faster-whisper
+      - --model
+      - dropbox-dash/faster-whisper-large-v3-turbo
+      - --language
+      - pt
+      - --compute-type
+      - int8
+      - --cpu-threads
+      - "8"
+      - --beam-size
+      - "1"
+      - --vad-filter
+      - --vad-min-speech-ms
+      - "100"
+      - --initial-prompt
+      - "Casa inteligente. Home Assistant, Proxmox, luz da sala, ar-condicionado, persianas e temporizador."
+    environment:
+      OMP_NUM_THREADS: "8"
+    restart: unless-stopped
+    ports: ["10300:10300"]
+    volumes: ["whisper:/data"]
+  piper:
+    image: rhasspy/wyoming-piper
+    command: [--voice, pt_BR-faber-medium]
+    restart: unless-stopped
+    ports: ["10200:10200"]
+    volumes: ["piper:/data"]
+  gateway:
+    image: ghcr.io/archmonger/wyoming-openai-gateway:latest
+    restart: unless-stopped
+    environment:
+      STT_HOST: whisper
+      STT_PORT: "10300"
+      TTS_HOST: piper
+      TTS_PORT: "10200"
+    ports: ["8555:8555"]
+    depends_on:
+      whisper: {condition: service_healthy}
+      piper: {condition: service_healthy}
+volumes:
+  whisper:
+  piper:

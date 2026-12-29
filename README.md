@@ -10,6 +10,8 @@ Inventory, configuration snapshots, and recovery notes for the Proxmox instances
 
 Use the host name and guest ID together in operational notes, for example `gpu / CT 223`. The table lists documented hosts only.
 
+Prefer unprivileged LXC containers for new services, including Docker Compose workloads. Use a VM when a workload requires one and record the reason in the service notes.
+
 ## Start here
 
 - [Boot and health checks](runbooks/boot-and-health.md)

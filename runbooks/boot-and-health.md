@@ -11,6 +11,7 @@ pct enter 221   # Strata / Qwen4 and Glimmer
 pct enter 222   # Open WebUI / Open Terminal
 pct enter 223   # Gitea
 pct enter 224   # Hermes Agent
+pct enter 227   # Voice
 ```
 
 `pct enter` opens a shell in a running LXC using your administrative access to the host. A separate LXC password or SSH key is unnecessary. Type `exit` to return to the host shell. Run `pct list` first if you need to check which containers are running.
@@ -21,7 +22,7 @@ If the Proxmox login is also unavailable, use an existing authorized administrat
 
 1. In the Proxmox UI or host shell, confirm that the node, bridge, and backing storage are available.
 2. Run `nvidia-smi` on the host. If it fails, check the host NVIDIA driver, DKMS build for the running kernel, Secure Boot, and MOK enrollment before changing an LXC.
-3. Check that the expected LXCs have started with `pct list`. On `gpu`, CTs 221 through 224 have `onboot: 1`. If starting the services manually, bring up Strata before Open WebUI and Hermes. Gitea starts independently.
+3. Check the LXCs with `pct list`. On `gpu`, CTs 221 through 227 have `onboot: 1`. If starting the services manually, bring up Strata before Open WebUI and Hermes. Gitea and [voice](../hosts/gpu/services/227-voice.md) start independently.
 4. Verify each layer individually, then exercise the user-facing workflow.
 
 ```sh
@@ -29,6 +30,9 @@ pct status 221
 pct status 222
 pct status 223
 pct status 224
+pct status 227
+pct exec 227 -- docker compose -f /opt/voice/compose.yaml ps
+curl -fsS http://192.168.2.227:8555/readyz
 pct exec 221 -- systemctl is-active glimmer-strata
 pct exec 222 -- systemctl is-active open-webui open-terminal searxng
 pct exec 223 -- systemctl is-active gitea
