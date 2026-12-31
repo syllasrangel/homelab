@@ -33,7 +33,7 @@ pct status 224
 pct status 227
 pct exec 227 -- docker compose -f /opt/voice/compose.yaml ps
 curl -fsS http://192.168.2.227:8555/readyz
-pct exec 221 -- systemctl is-active glimmer-strata
+pct exec 221 -- systemctl is-active strata-lan
 pct exec 222 -- systemctl is-active open-webui open-terminal searxng
 pct exec 223 -- systemctl is-active gitea
 pct exec 222 -- curl -fsS http://192.168.2.222:8080/health
@@ -87,7 +87,7 @@ print(json.dumps({
 PY
 ```
 
-After boot or `use-glimmer`, expect `glimmer-gsq-rco-iq3_xxs` with 262,144 positions. After `use-glimmer-uncensored`, expect `glimmer-uncensored-iq3_xxs` with 262,144 positions. After `use-qwen`, expect Qwen4 with 1,048,576 positions. See [model switching](gpu-models.md).
+After `use-glimmer`, expect `glimmer-gsq-rco-iq3_xxs` with 262,144 positions. After `use-glimmer-uncensored`, expect `glimmer-uncensored-iq3_xxs` with 262,144 positions. After boot or `use-qwen`, expect Qwen4 with 1,048,576 positions. See [model switching](gpu-models.md).
 
 ## Workspace
 

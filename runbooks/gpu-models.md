@@ -8,7 +8,7 @@ Run a command on the Mac or as root on the Proxmox node `gpu`. CT 221 serves one
 | `use-glimmer` | `glimmer-gsq-rco-iq3_xxs` | 262,144 | Text and images |
 | `use-glimmer-uncensored` | `glimmer-uncensored-iq3_xxs` | 262,144 | Text and images |
 
-The switch affects every client. Wait for the readiness message, then select the active model in your client. The controller rejects overlapping switches and requests to switch during generation. If a switch fails, the controller restores the previously active model. The original Muse Glimmer 1.5 GSQ-RCO starts at boot and is the default in all three clients.
+The switch affects every client. Wait for the readiness message, then select the active model in your client. The controller rejects overlapping switches and requests to switch during generation. If a switch fails, the controller restores the previously active model. Qwen4 has started at boot since 2026-12-31. It is also the default in Hermes. OpenCode and Open WebUI still select the original Glimmer by default.
 
 ## Select the active model
 

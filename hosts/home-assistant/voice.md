@@ -6,7 +6,7 @@ Current voice setup in Home Assistant 2026.12.4, last updated **2026-12-31**. Fo
 
 1. The Echo Dot hears the wake word and sends the audio to Home Assistant.
 2. Whisper on CT 227 transcribes it.
-3. Home Assistant handles light switches and pause commands locally. It sends music searches and state questions to Glimmer on [CT 221](../gpu/services/221-strata.md).
+3. Home Assistant handles light switches and pause commands locally. It sends music searches and state questions to the active model on [CT 221](../gpu/services/221-strata.md).
 4. Piper on CT 227 speaks the reply.
 
 ## Settings that matter
@@ -19,6 +19,8 @@ Current voice setup in Home Assistant 2026.12.4, last updated **2026-12-31**. Fo
 | Conversation agent | `conversation.dc_glimmer_gsq_rco_iq3_xxs` |
 | **Reply delivery**, Echo Dot assistants 1 and 2 | **Early** |
 | Area of the Echo Dot and its Music Assistant player | Sala (`living_room`) |
+
+The agent keeps the Glimmer name but works with Qwen4, the default on CT 221, because that server accepts the Glimmer model ID. Do not select the Qwen4 ID in Home Assistant if you plan to switch back, because both Glimmer services reject other IDs. Glimmer Uncensored rejects the current setting.
 
 With **Reply delivery** on *Whole file*, the default, the Echo says “Vou tocar…” and “Pronto.” together at the end. Early replies also need the [Piper change in CT 227](../gpu/services/227-voice.md#streaming-the-first-sentence). Check both if this returns after an update or reset.
 
@@ -64,6 +66,8 @@ Add artists here when Whisper often mishears them. Whisper runs without a prompt
 
 ## Spoken notice while Glimmer works
 
+**Keep this automation disabled while Qwen4 is active.** Qwen4 can start its reply before the notice plays. On 2026-12-31, two music requests were cancelled about one second after transcription. The likely cause is the notice, because an announcement on the Echo ends a reply in progress and its request.
+
 This automation speaks when a request takes more than one second, so local commands stay silent.
 
 ```yaml
@@ -88,6 +92,51 @@ actions:
 ```
 
 Use `tts.speak` here. `assist_satellite.announce` cancels the running request.
+
+## TV volume while the Echo listens
+
+The Echo can transcribe the TV instead of the user. This automation sets the TV volume to zero while the Echo listens and then restores it. The user confirmed that it works. The YAML is the version supplied, not an export.
+
+```yaml
+alias: "Voz: baixar a TV enquanto a Echo escuta"
+description: "Zera o volume da TV durante o pedido e depois restaura"
+mode: single
+triggers:
+  - trigger: state
+    entity_id: assist_satellite.echo_dot_5eec68_assist_satellite
+    to: listening
+conditions:
+  - condition: state
+    entity_id: media_player.samsung_7_series_55_ue55tu7020wxxn
+    state: "on"
+  - condition: template
+    value_template: >
+      {{ state_attr('media_player.samsung_7_series_55_ue55tu7020wxxn',
+      'volume_level') | float(0) > 0 }}
+actions:
+  - variables:
+      volume_antes: >
+        {{ state_attr('media_player.samsung_7_series_55_ue55tu7020wxxn',
+        'volume_level') | float(0) }}
+  - action: media_player.volume_set
+    continue_on_error: true
+    target:
+      entity_id: media_player.samsung_7_series_55_ue55tu7020wxxn
+    data:
+      volume_level: 0
+  - wait_template: >
+      {{ not is_state('assist_satellite.echo_dot_5eec68_assist_satellite',
+      'listening') }}
+    timeout: "00:00:20"
+    continue_on_timeout: true
+  - action: media_player.volume_set
+    target:
+      entity_id: media_player.samsung_7_series_55_ue55tu7020wxxn
+    data:
+      volume_level: "{{ volume_antes }}"
+```
+
+Use `volume_set` here. The Samsung integration sends mute as a toggle, which can turn the sound on when the TV is already muted.
 
 ## Music and Spotify
 

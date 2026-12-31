@@ -6,8 +6,8 @@ The Qwen4 and Muse Glimmer engines both run version **0.1.99**, verified Decembe
 
 | Model | Service | Context | Input |
 | --- | --- | ---: | --- |
-| [Qwen4-35B-A3B GSQ-RCO-Q4_K_S](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | `strata-lan.service` on demand | 1,048,576 | Text and images |
-| [Muse Glimmer 1.5 30B GSQ-RCO IQ3_XXS](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF) | `glimmer-strata.service` at boot | 262,144 | Text and images |
+| [Qwen4-35B-A3B GSQ-RCO-Q4_K_S](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | `strata-lan.service` at boot | 1,048,576 | Text and images |
+| [Muse Glimmer 1.5 30B GSQ-RCO IQ3_XXS](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF) | `glimmer-strata.service` on demand | 262,144 | Text and images |
 | [Muse Glimmer 1.5 30B Uncensored IQ3_XXS](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) | `glimmer-uncensored-strata.service` on demand | 262,144 | Text and images |
 
 ## Qwen4 settings

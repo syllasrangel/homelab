@@ -24,7 +24,7 @@ The service states appear in the order listed. Record the active unit and check 
 
 Check [API status](boot-and-health.md#authenticated-strata-status) from the Proxmox host and wait for `in_flight` to reach zero. The shared API is unavailable from the service stop until the model is ready again. Use systemd to restore the original profile and LAN settings.
 
-In the same CT 221 shell, set `unit` to the active service. This example uses the default Glimmer service. For Qwen4 use `strata-lan`, and for Glimmer Uncensored use `glimmer-uncensored-strata`.
+In the same CT 221 shell, set `unit` to the active service. This example uses the original Glimmer service. For Qwen4, the default at boot, use `strata-lan`, and for Glimmer Uncensored use `glimmer-uncensored-strata`.
 
 ```bash
 unit=glimmer-strata
