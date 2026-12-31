@@ -13,23 +13,26 @@ services:
       - --cpu-threads
       - "8"
       - --beam-size
-      - "1"
+      - "5"
       - --vad-filter
       - --vad-min-speech-ms
       - "100"
       - --initial-prompt
-      - "Casa inteligente. Home Assistant, Proxmox, luz da sala, ar-condicionado, persianas e temporizador."
+      - "Ligar a luz da sala. Desligar a luz da mesa de jantar. Corredor, cozinha, primeiro andar, quarto principal. Tocar no Spotify. Pausar a música."
     environment:
       OMP_NUM_THREADS: "8"
     restart: unless-stopped
     ports: ["10300:10300"]
     volumes: ["whisper:/data"]
   piper:
-    image: rhasspy/wyoming-piper
+    # Pinned to 2.5.7 because piper-handler.py replaces a file of this version
+    image: rhasspy/wyoming-piper@sha256:c20e2b4db66e4deafab706bc9200243f6848e87d42e17aa9c7c22b7f8b9d7020
     command: [--voice, pt_BR-faber-medium]
     restart: unless-stopped
     ports: ["10200:10200"]
-    volumes: ["piper:/data"]
+    volumes:
+      - "piper:/data"
+      - "./piper-handler.py:/usr/src/wyoming_piper/handler.py:ro"
   gateway:
     image: ghcr.io/archmonger/wyoming-openai-gateway:latest
     restart: unless-stopped

@@ -14,6 +14,7 @@ Prefer unprivileged LXC containers for new services, including Docker Compose wo
 
 ## Start here
 
+- [Echo Dot and Home Assistant voice control](hosts/home-assistant/echo-dot.md)
 - [Boot and health checks](runbooks/boot-and-health.md)
 - [Switch between Qwen4 and Muse Glimmer](runbooks/gpu-models.md)
 - [Backup, restore, and upgrades](runbooks/backup-and-restore.md)

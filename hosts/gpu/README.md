@@ -31,7 +31,7 @@ CPU and RAM limits overlap across the guests. Container limits are ceilings. Thi
 
 ## Service paths
 
-- CT 227 serves Wyoming STT on TCP 10300 and TTS on TCP 10200. The OpenAI-compatible gateway serves HTTP on port 8555. [Client settings and checks](services/227-voice.md)
+- CT 227 serves Wyoming STT on TCP 10300 and TTS on TCP 10200. The OpenAI-compatible gateway serves HTTP on port 8555. [Client settings and checks](services/227-voice.md) · [Echo Dot in the living room](../home-assistant/echo-dot.md)
 
 - Browsers on the LAN reach Open WebUI at `http://192.168.2.222:8080`. The user's existing Pangolin route fronts the interface. Its public domain and proxy-side configuration were outside the live inventory.
 - Open WebUI connects to Strata at `http://192.168.2.221:8080/v1` using Bearer authentication.
