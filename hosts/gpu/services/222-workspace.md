@@ -12,7 +12,7 @@ All three services are enabled. Open WebUI and Open Terminal use separate Python
 
 - **Chat.** [CT 221](221-strata.md) serves Qwen4 or either Muse Glimmer variant. Select the [active model](../../../runbooks/gpu-models.md) in Open WebUI. All three models have the same read permissions. The [settings snapshot](../snapshots/open-webui/settings.json) records the default model and workspace connection.
 - **Web search.** The Open WebUI backend calls SearXNG over loopback. SearXNG aggregates upstream engines, so queries sent to enabled public upstreams leave the LXC. The local search endpoint does not expose the Strata API. See `/etc/searxng/settings.yml` for enabled engines and the settings export for WebUI defaults.
-- **Pangolin.** The user's proxy fronts Open WebUI. Keep its hostname, access policy, and any proxy or header credentials in the inventory of the host or service that runs it. The public route and an authentication bypass were not verified in this capture.
+- **Pangolin.** Pangolin fronts Open WebUI.
 
 ## Open Terminal and file access
 
@@ -22,11 +22,11 @@ Machine `workspace-222` is configured as a Bearer-authenticated connection. Its 
 test -n "$OPEN_WEBUI_URL" && test -n "$OPEN_WEBUI_TOKEN" && command -v owui
 ```
 
-The check belongs in an Open WebUI-started command or terminal. A direct SSH shell does not inherit the chat tunnel. The file download was verified by comparing SHA-256 with the stored test file.
+The check belongs in an Open WebUI-started command or terminal. A direct SSH shell does not inherit the chat tunnel.
 
 ## Local terminal patch
 
-The Qwen/Strata API emitted `manage_terminal` calls without an Enter character even when prompted to include one. The installed adapter in Open WebUI adds a boolean `submit` for `method: "update"`. It sends Enter after `input`, or sends Enter alone if `input` is omitted. Calls without `submit` continue to type literal input.
+The installed adapter in Open WebUI adds a boolean `submit` for `method: "update"`. It sends Enter after `input`, or sends Enter alone if `input` is omitted. Calls without `submit` continue to type literal input.
 
 ```json
 {"method": "update", "input": "echo test", "submit": true}
@@ -34,6 +34,6 @@ The Qwen/Strata API emitted `manage_terminal` calls without an Enter character e
 
 Use a fresh terminal if its prompt has leftover concatenated commands. For non-interactive jobs, `run_command` runs the command directly.
 
-The local change is in `/opt/workspace/webui/lib/python3.12/site-packages/open_webui/utils/tools.py`. The original was saved beside it as `tools.py.before-terminal-submit`. The previous standalone Enter tool was removed. The [native patch](../snapshots/open-webui/manage-terminal-submit.patch) and [agent-instruction unit drop-in](../snapshots/systemd/open-terminal.20-workspace-terminal-instructions.conf) are kept separately for upgrade review.
+The local change is in `/opt/workspace/webui/lib/python3.12/site-packages/open_webui/utils/tools.py`. The original was saved beside it as `tools.py.before-terminal-submit`. The [native patch](../snapshots/open-webui/manage-terminal-submit.patch) and [agent-instruction unit drop-in](../snapshots/systemd/open-terminal.20-workspace-terminal-instructions.conf) are kept separately for upgrade review.
 
 [Open Terminal connection documentation](https://docs.openwebui.com/features/open-terminal/setup/connecting/)

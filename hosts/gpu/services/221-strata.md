@@ -1,6 +1,8 @@
 # CT 221 · Strata
 
-Strata Terminal **0.2.41** (Control **0.1.93**) serves one model at a time on `http://192.168.2.221:8080/v1`. All three models use the same Bearer key. See the [switching runbook](../../../runbooks/gpu-models.md) for client selection and Glimmer benchmarks.
+Strata Terminal **0.2.47** (Control **0.1.99**) serves one model at a time on `http://192.168.2.221:8080/v1`. All three models use the same Bearer key. See the [switching runbook](../../../runbooks/gpu-models.md) for client selection.
+
+The Qwen4 and Muse Glimmer engines both run version **0.1.99**, verified December 31, 2026. See the [update runbook](../../../runbooks/strata-update.md) for both installations.
 
 | Model | Service | Context | Input |
 | --- | --- | ---: | --- |
@@ -10,12 +12,12 @@ Strata Terminal **0.2.41** (Control **0.1.93**) serves one model at a time on `h
 
 ## Qwen4 settings
 
-| Setting | Active or recorded value |
+| Setting | Value |
 | --- | --- |
 | Context | 1,048,576 tokens, `--parallel 1` |
 | Vision | `--vision cpu`; accepts text and image input, returns text |
 | VRAM reserve | 512 MiB at startup |
-| Recorded engine tuning | Int8 KV cache, 16,384 resident positions per QSA layer, 4,096-token prompt chunks at normal reserve, MTP up to 3 tokens |
+| Engine tuning | Int8 KV cache, 16,384 resident positions per QSA layer, 4,096-token prompt chunks at normal reserve, MTP up to 3 tokens |
 | Service startup | `use-qwen` starts `strata-lan.service` |
 
 Qwen4 uses a oneshot unit that reports `active (exited)` while serving. Glimmer runs as a foreground service. Use the [authenticated status check](../../../runbooks/boot-and-health.md#authenticated-strata-status) to confirm the loaded model and its context.
@@ -27,9 +29,10 @@ Qwen4 uses a oneshot unit that reports `active (exited)` while serving. Glimmer 
 | `/etc/systemd/system/strata-lan.service` and its drop-ins | Service and launch arguments |
 | `/etc/strata/lan.env` | Private systemd environment file with `STRATA_API_KEY` |
 | `/root/.local/bin/strata` | Strata CLI |
+| `/opt/strata-glimmer/bin/strata` | Strata CLI for both Glimmer variants, using `/opt/strata-glimmer/env.sh` |
 | `/root/.local/share/strata/Strata-data/models/qwen4-35b-a3b/` | Weights and compatible n-gram data |
 | `/root/.local/share/strata/Strata-data/packs/qwen4-35b-a3b-gsq-rco-q4_k_s/` | Prepared engine pack |
-| `/root/.local/state/strata/launch/gsq-rco-q4_k_s-1m.engine.log` | Runtime and benchmark log |
+| `/root/.local/state/strata/launch/gsq-rco-q4_k_s-1m.engine.log` | Runtime log |
 | `/opt/strata-glimmer/256k.json` | Glimmer profile with 512-token prefill chunks and DFlash disabled |
 | `/opt/strata-glimmer/uncensored-256k.json` and `uncensored-256k.engine.log` | AtomicChat profile and runtime log |
 | `/opt/strata-glimmer/256k.engine.log` | Glimmer runtime log |
@@ -38,6 +41,4 @@ Qwen4 uses a oneshot unit that reports `active (exited)` while serving. Glimmer 
 
 OpenCode on the Mac uses `~/.config/opencode/opencode.jsonc` and `~/.config/opencode/strata-api-key`. All three models have an output limit of 8,192 tokens. The default reasoning effort is `high` for Qwen4 and `low` for Glimmer.
 
-## Qwen4 benchmarks
-
-With CPU vision, INT8 KV and MTP, Qwen4 processed 1,033,690 input tokens at 1,932 tok/s and generated 384 tokens at 78 tok/s. It retrieved a key near the start of the prompt. A separate text-only LAN test reached 3,496 tok/s during prefill and 111 tok/s during generation. The four-color image test passed through the API and OpenCode.
+For post-update checks, use the [model regression tests](../../../benchmarks/README.md#strata-on-ct-221).

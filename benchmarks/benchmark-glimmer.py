@@ -1,3 +1,4 @@
+"""Compare Glimmer profiles on an isolated server during maintenance."""
 import hashlib
 import json
 import re

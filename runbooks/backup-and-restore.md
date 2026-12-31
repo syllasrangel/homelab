@@ -13,7 +13,7 @@ Apply this independently per host. Use the guest IDs, storage names, storage cap
 | LXC 224 | Hermes state in `/home/hermes/.hermes`, the SSH configuration and identities, and the [Hermes installation details](../hosts/gpu/services/224-hermes.md) |
 | LXC 225 | A consistent PostgreSQL dump, the protected `/etc/finance/` files, the release SHA from `/srv/finance/current`, and the SSH server and trigger configuration |
 | LXC 226 | The runner unit and label configuration, plus the protected runner registration and deployment identity under `/var/lib/gitea-runner` |
-| LXC 227 | [Voice Compose file](../hosts/gpu/snapshots/voice/compose.yaml) and Docker volumes `voice_whisper` and `voice_piper` on the container root disk. |
+| LXC 227 | [Voice configuration](../hosts/gpu/snapshots/voice/) including the Piper handler, Docker volumes `voice_whisper` and `voice_piper`, and the [benchmark recordings](../benchmarks/README.md#voice-on-ct-227) under `/var/lib/voice-benchmark/room/` |
 | External services | Pangolin configuration and credentials wherever it is hosted, plus OpenCode settings and the [model switch commands](gpu-models.md) on the Mac and Proxmox host |
 
 Use encrypted, access-controlled storage for application data and secrets. Keep a second copy off the Proxmox host. A snapshot of a running SQLite database requires a consistent backup method. Use the Proxmox guest backup mechanism with an appropriate consistency plan, or use SQLite's backup API for a database-only copy. Copying a live `webui.db` alone can omit changes still in the WAL.
@@ -33,7 +33,7 @@ Runbooks and source snapshots are reference material. Use the protected backup f
 ## Upgrade notes
 
 - **Proxmox or kernel.** Verify DKMS for the new kernel and ensure boot-console access if a signing key has changed. Check the Strata GPU passthrough after the reboot.
-- **Strata.** Record the prior CLI and engine versions and the launch configuration. After upgrade, verify context length, vision and output metadata. Preserve the existing model pack until the new engine is validated.
+- **Strata.** Follow the [Strata update procedure](strata-update.md). Preserve the existing model pack until the new engine is validated. Check vision and output metadata after the upgrade.
 - **Open WebUI or Open Terminal.** Back up state and inspect the new native `manage_terminal` schema. If `submit` is absent, review the [patch](../hosts/gpu/snapshots/open-webui/manage-terminal-submit.patch) against the new package. Test on a spare environment before applying it. For the captured version the patch paths are relative to the Python `site-packages` directory. Back up the package file, check with `patch --dry-run -p1`, then validate a fresh chat and terminal after loading the change. Recheck tool assignments and permissions after migrations.
 - **Gitea.** Back up the configuration and application data before binary updates. Verify the signed release, migrations, sign-in and Git SSH access.
 - **Secrets.** Restore or rotate the needed credential and update the callers as one coordinated change. Keep secrets in the password manager or backup store. Avoid copying `*.env`, the WebUI database, or API key files to Git.

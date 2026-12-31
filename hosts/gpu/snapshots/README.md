@@ -1,13 +1,13 @@
 # GPU host configuration snapshots
 
-Captured from the running deployment on **2026-12-21**. These files are a reference for inspection and reconstruction. Guest IDs, addresses, environment files, model paths, and executable paths are specific to this host.
+These snapshots document host-specific configuration for inspection and reconstruction.
 
 | Directory | Contents |
 | --- | --- |
 | [proxmox](proxmox/) | Selected guest configuration fields and Finance release scripts. |
 | [systemd](systemd/) | Service units and separate drop-ins. Files named `<unit>.<drop-in>.conf` belong under `/etc/systemd/system/<unit>.service.d/<drop-in>.conf` on the appropriate guest. |
 | [gitea-runner](gitea-runner/) | Runner labels and capacity for CT 226. |
-| [voice](voice/) | Docker Compose configuration for CT 227, verified on 2026-12-28. |
+| [voice](voice/) | Docker Compose configuration for CT 227. |
 | [open-webui](open-webui/) | Allowlisted settings and the local terminal patch. Use `settings.json` as a reference. |
 
 ## File placement
@@ -17,7 +17,7 @@ Captured from the running deployment on **2026-12-21**. These files are a refere
 - **CT 223:** `gitea.service` and protected configuration in `/etc/gitea/app.ini`.
 - **CT 225:** `finance-release` and `finance-trigger` in `/usr/local/sbin/`.
 - **CT 226:** `gitea-runner.service` and `/etc/gitea-runner/config.yaml`.
-- **CT 227:** [compose.yaml](voice/compose.yaml) belongs at `/opt/voice/compose.yaml`. See the [voice service notes](../services/227-voice.md).
+- **CT 227:** Place [compose.yaml](voice/compose.yaml) and [piper-handler.py](voice/piper-handler.py) in `/opt/voice/`. See the [voice service notes](../services/227-voice.md).
 
 ## Exclusions
 

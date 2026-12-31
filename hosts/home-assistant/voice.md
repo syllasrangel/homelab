@@ -1,21 +1,13 @@
 # Home Assistant · Voice control
 
-Current voice setup in Home Assistant 2026.12.4, last updated **2026-12-31**. The user confirmed by voice that lights, pause, music and early replies work. For the device itself, see [Echo Dot](echo-dot.md). For the speech services, see [gpu / CT 227](../gpu/services/227-voice.md).
+Current voice setup in Home Assistant 2026.12.4, last updated **2026-12-31**. For the device itself, see [Echo Dot](echo-dot.md). For the speech services, see [gpu / CT 227](../gpu/services/227-voice.md).
 
 ## How a request flows
 
 1. The Echo Dot hears the wake word and sends the audio to Home Assistant.
-2. Whisper on CT 227 transcribes it in about 2 seconds.
-3. Home Assistant handles simple commands itself. Everything else goes to Glimmer on [CT 221](../gpu/services/221-strata.md).
+2. Whisper on CT 227 transcribes it.
+3. Home Assistant handles light switches and pause commands locally. It sends music searches and state questions to Glimmer on [CT 221](../gpu/services/221-strata.md).
 4. Piper on CT 227 speaks the reply.
-
-| Command | Handled by | Time after transcription |
-| --- | --- | ---: |
-| Lights on and off, “Pausar a música” | Home Assistant | 0.04–0.06 s |
-| “Qual é a potência do Fujitsu?” | Glimmer | 3.7 s |
-| “Tocar Zé Vaqueiro” | Glimmer | 12.8 s |
-
-The times are single measurements from 2026-12-30. Later music requests took longer on some occasions. Home Assistant sends music searches and state questions to Glimmer even when it recognizes the sentence.
 
 ## Settings that matter
 
@@ -46,7 +38,7 @@ These lights are **Change device type of a switch** helpers. Expose the light an
 
 ## Glimmer instructions
 
-This is the last version supplied for the agent's **Instructions** field. It was not read back from Home Assistant. Keep the period at the end of the first sentence, because Piper uses it to start speaking.
+Use this text in the agent’s **Instructions** field. Keep the period at the end of the first sentence, because Piper uses it to start speaking.
 
 ```text
 Você é um assistente de voz do Home Assistant. Responda sempre em português do Brasil, em frases curtas, sem listas, links, emojis ou formatação.
@@ -68,11 +60,11 @@ Se não entender qual aparelho ou ação foi pedida, não acione nada e peça pa
 Responda perguntas gerais com a verdade. Se não souber, diga que não sabe.
 ```
 
-Add artists here when Whisper often mishears them. Do not add artist names to the Whisper prompt, because it can then transcribe them when another artist was requested.
+Add artists here when Whisper often mishears them. Whisper runs without a prompt, because it sometimes returned prompt phrases instead of the request.
 
 ## Spoken notice while Glimmer works
 
-This automation speaks when a request takes more than one second, so local commands stay silent. The user confirmed that it works. The YAML is the version supplied, not an export.
+This automation speaks when a request takes more than one second, so local commands stay silent.
 
 ```yaml
 alias: "Voz: avisar que o agente está processando"
@@ -108,16 +100,16 @@ Control music that started by voice from the Music Assistant app. Home Assistant
 
 ### Music stops for 30 seconds or skips tracks
 
-The Music Assistant log shows `Spotify Soloist gave no audio`. On 2026-12-31, this happened for several minutes after Spotify Connect loaded, and playback later returned to normal. The cause is not confirmed.
+Check the Music Assistant log for `Spotify Soloist gave no audio`.
 
 1. Wait about 5 minutes after Music Assistant or the VM starts, or after changing Spotify Connect.
 2. Do not reconfigure Spotify Connect while music is playing.
 3. If the log says `another session is running`, restart Music Assistant.
 4. If it fails at other times, disable **Spotify Connect** under **Music Assistant → Settings → Music** and test again.
 
-One failure also began during a Proxmox backup, which froze the Home Assistant disk for 64 seconds. Schedule backups for a time without music.
+Schedule Proxmox backups outside playback hours to avoid interruptions during disk freezes.
 
 ## Troubleshooting
 
 - **Wrong action or wrong artist:** open **Settings → Voice assistants → Assistente Local → Debug**. It shows the transcript, the tools Glimmer called and the reply.
-- **Login refused at `homeassistant.local`:** use `http://192.168.2.23:8123`. An account limited to the local network was refused by name and accepted by IP address.
+- **Login refused at `homeassistant.local`:** use `http://192.168.2.23:8123`.

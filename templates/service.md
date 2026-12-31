@@ -19,6 +19,8 @@ List commands and expected results, including the user-facing workflow to valida
 
 Record backup requirements, local patches, and checks for safe restore or upgrade. Identify where to retrieve protected files without including their contents.
 
-## Measurements and decisions
+## Operational constraints
 
-Record historical benchmarks, known limits, and why the active configuration was chosen.
+Document limits and configuration choices that affect operation or recovery.
+
+For regression checks, keep a small baseline for the deployed model. Include the version, workload, settings, expected result and measurement method.

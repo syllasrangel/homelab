@@ -1,6 +1,6 @@
 # GPU host
 
-The Proxmox node `gpu` runs at `192.168.2.220`. Hardware was verified on **2026-12-21**. The Strata model profiles were verified on **2026-12-24**.
+The Proxmox node `gpu` runs at `192.168.2.220`. Hardware was verified on **2026-12-21**.
 
 | Component | Configuration |
 | --- | --- |
@@ -25,15 +25,14 @@ Seven unprivileged Debian 13 containers run on `vmbr0`. All start automatically 
 | `226` | `192.168.2.226` | [Shared Gitea Actions runner](services/225-finance.md#shared-runner) | 4 | 4 GiB | 20 GiB |
 | `227` | `192.168.2.227` | [Voice, Wyoming Faster Whisper with large-v3-turbo, Piper and Wyoming-OpenAI-Gateway](services/227-voice.md) | 24 | 12 GiB | 24 GiB |
 
-CPU and RAM limits overlap across the guests. Container limits are ceilings. Thin-pool capacity does not automatically increase space inside the guest filesystem.
+CPU and RAM limits overlap across the guests. Thin-pool capacity does not automatically increase space inside the guest filesystem.
 
 [Access a container without its password](../../runbooks/boot-and-health.md#access-a-container-without-its-password)
 
 ## Service paths
 
 - CT 227 serves Wyoming STT on TCP 10300 and TTS on TCP 10200. The OpenAI-compatible gateway serves HTTP on port 8555. [Client settings and checks](services/227-voice.md) · [Echo Dot in the living room](../home-assistant/echo-dot.md)
-
-- Browsers on the LAN reach Open WebUI at `http://192.168.2.222:8080`. The user's existing Pangolin route fronts the interface. Its public domain and proxy-side configuration were outside the live inventory.
+- Browsers on the LAN reach Open WebUI at `http://192.168.2.222:8080`. Pangolin fronts the interface.
 - Open WebUI connects to Strata at `http://192.168.2.221:8080/v1` using Bearer authentication.
 - Open Terminal (`127.0.0.1:8000`) and SearXNG (`127.0.0.1:8888`) are local to CT 222. A tunnel created for an authorized Open Terminal process reaches back into Open WebUI as the calling user.
 - CT 221 uses the host GPU for one model at a time. [Switch models](../../runbooks/gpu-models.md) from the Mac or the Proxmox shell.

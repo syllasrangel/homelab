@@ -17,8 +17,6 @@ services:
       - --vad-filter
       - --vad-min-speech-ms
       - "100"
-      - --initial-prompt
-      - "Ligar a luz da sala. Desligar a luz da mesa de jantar. Corredor, cozinha, primeiro andar, quarto principal. Tocar no Spotify. Pausar a música."
     environment:
       OMP_NUM_THREADS: "8"
     restart: unless-stopped
